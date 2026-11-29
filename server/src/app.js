@@ -1,35 +1,36 @@
-
 import express from "express";
 import cors from "cors";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 
-// 1. Create Express application
-// 2. Allow Angular frontend to communicate with backend
+// Allow Angular frontend
 app.use(
   cors({
-    origin: "http://localhost:4200"
+    origin: "http://localhost:4200",
   })
 );
 
-// 3. Parse incoming JSON data
+// Read JSON request bodies
 app.use(express.json());
 
-// 4. Welcome API
+// Home API
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "Welcome to SmartDesk Backend API"
+    message: "Welcome to SmartDesk Backend API",
   });
 });
 
-// 5. Health check API
+// Health API
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "SmartDesk backend is running successfully"
+    message: "SmartDesk backend is running successfully",
   });
 });
 
-// Export Express application
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
 export default app;
